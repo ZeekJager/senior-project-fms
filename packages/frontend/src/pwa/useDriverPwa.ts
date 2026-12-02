@@ -27,7 +27,7 @@ interface InstallPromptEvent extends Event {
 
 const HEAD_TAGS: { tag: 'link' | 'meta'; attrs: Record<string, string> }[] = [
   { tag: 'link', attrs: { rel: 'manifest', href: '/manifest.json' } },
-  { tag: 'meta', attrs: { name: 'theme-color', content: '#4F46E5' } },
+  { tag: 'meta', attrs: { name: 'theme-color', content: '#D03A1A' } },
   { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png' } },
 ]
 

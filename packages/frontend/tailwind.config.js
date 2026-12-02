@@ -33,7 +33,7 @@ export default {
           soft: token('brand-soft'),
           ink: token('brand-ink'),
         },
-        side: { DEFAULT: token('side'), line: token('side-line'), ink: token('side-ink'), active: token('side-active') },
+        side: { DEFAULT: token('side'), line: token('side-line'), ink: token('side-ink'), active: token('side-active'), accent: token('side-accent') },
         focus: token('focus'),
         overlay: token('overlay'),
         success: { DEFAULT: token('success'), soft: token('success-soft'), solid: token('success-solid') },
@@ -48,8 +48,10 @@ export default {
         'fms-success': token('success'),
       },
       fontFamily: {
-        // Ethiopic falls back to a system face that has the glyphs (Inter has none).
-        sans: ['"Inter Variable"', 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', '"Noto Sans Ethiopic"', 'Nyala', 'sans-serif'],
+        // Ethiopic falls back to a system face that has the glyphs (Hanken Grotesk has none).
+        sans: ['"Hanken Grotesk Variable"', '"Hanken Grotesk"', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', '"Noto Sans Ethiopic"', 'Nyala', 'sans-serif'],
+        // Counters and measurements only (the landing loader, tabular figures): never a stand-in for "technical".
+        mono: ['"Red Hat Mono Variable"', '"Red Hat Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       fontSize: {
         // Type roles: 2xs 12px uppercase group labels; xs 13px captions, table headers, badges; sm 14px body and data;

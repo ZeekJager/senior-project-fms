@@ -4,30 +4,30 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#4F46E5" />
+    <meta name="theme-color" content="#D03A1A" />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <title>You are offline · FMS Driver</title>
+    <title>You are offline · FleetWay Driver</title>
     <!-- Served by the driver app's service worker (FMS-34) for a page it has not
          saved, while there is no connection. Self-contained: no scripts, no fonts, nothing a strict CSP would block. -->
     <style>
       :root {
-        --canvas: #f6f7fb;
+        --canvas: #f4f1ec;
         --surface: #ffffff;
         --ink: #0f172a;
         --muted: #475569;
         --line: #e2e8f0;
-        --brand: #4f46e5;
-        --brand-soft: #eef2ff;
+        --brand: #d03a1a;
+        --brand-soft: #fdebe5;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --canvas: #0b0d14;
-          --surface: #131722;
+          --canvas: #0b1412;
+          --surface: #12201d;
           --ink: #e2e8f0;
           --muted: #94a3b8;
           --line: #263041;
-          --brand: #818cf8;
-          --brand-soft: rgba(129, 140, 248, 0.12);
+          --brand: #ff7d60;
+          --brand-soft: rgba(255, 125, 96, 0.14);
         }
       }
       * { box-sizing: border-box; }
@@ -75,8 +75,8 @@
         cursor: pointer;
       }
       a { border: 1px solid var(--line); color: var(--ink); }
-      /* The brand indigo in both themes: white on it is 6.3:1. */
-      a.primary { border-color: #4f46e5; background: #4f46e5; color: #fff; }
+      /* The brand coral in both themes: white on it is 4.9:1. */
+      a.primary { border-color: #d03a1a; background: #d03a1a; color: #fff; }
       a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
     </style>
   </head>

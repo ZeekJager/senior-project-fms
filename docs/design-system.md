@@ -1,7 +1,7 @@
 # Design system
 
 Every FMS screen uses this system: a calm operations console. Flat surfaces
-with hairline borders, one indigo accent, tight corners, almost no shadow, and
+with hairline borders, one coral accent on warm neutrals, a pine-green sidebar, tight corners, almost no shadow, and
 quick, quiet motion. No gradients, glows, blur or decorative eyebrow labels.
 Usability and accessibility come first.
 
@@ -18,11 +18,11 @@ greys, so light and dark mode both work. The theme is `data-theme` on `<html>`: 
 
 | Token | Use |
 |---|---|
-| `canvas` | The page behind everything: a flat, indigo-tinted neutral |
+| `canvas` | The page behind everything: a flat warm off-white in light mode, pine-black in dark |
 | `surface`, `surface-muted`, `surface-sunken` | Cards and panels; table headers and footers; wells, skeletons, icon tiles |
 | `line`, `line-strong` | Hairline borders; control borders |
 | `ink`, `ink-muted`, `ink-subtle` | Headings and values; body text; captions and placeholders |
-| `brand` | Solid fills under white text (primary buttons, the active toggle) |
+| `brand` | Solid fills under white text (primary buttons, the active toggle): coral, white on it is 4.9:1 |
 | `brand-ink`, `brand-soft` | Accent text and icons; tinted backgrounds (an active filter) |
 | `success`, `warning`, `danger`, `info`, `neutral` (+ `-soft`) | Status text and tinted backgrounds; `danger-solid` for destructive buttons, `success-solid` for a go-ahead button (the driver's START TRIP) |
 | `overlay` | The dimmed backdrop behind dialogs and drawers |
@@ -32,7 +32,7 @@ Every text and background pair meets WCAG AA (4.5:1). The weakest pair,
 Colour is never the only signal: badges always carry a label, icons carry
 `aria-label` or sr-only text.
 
-**Type.** One family, Inter (variable, self-hosted via `@fontsource-variable/inter`), with Ethiopic falling back to Noto Sans Ethiopic or Nyala. Fixed role scale:
+**Type.** One family, Hanken Grotesk (variable, self-hosted via `@fontsource-variable/hanken-grotesk`), with Ethiopic falling back to Noto Sans Ethiopic or Nyala. Red Hat Mono (`font-mono`) is for counters and measurements only. Fixed role scale:
 
 | Role | Size | Use |
 |---|---|---|
@@ -52,7 +52,7 @@ in Tailwind units), with 4px only inside small components. Table rows are
 (`rounded-card`), sheets and dialogs 16px (`rounded-sheet`). Shadows:
 `shadow-soft` on controls, `shadow-card` on cards and `shadow-elevated` on
 anything floating (menus, drawers, toasts). There is no glow, no gradient and
-no blur: surfaces are solid. The sidebar is the one dark surface (`side` tokens).
+no blur: surfaces are solid. The sidebar is the one dark surface (`side` tokens, pine green).
 
 **Motion.** 150-300ms with `ease-smooth`. Things enter (`animate-scale-in`,
 `animate-slide-in-right`, `animate-pop-in`, `animate-fade-in`); buttons press
@@ -61,7 +61,7 @@ down 1px. Cards do not lift. `prefers-reduced-motion` turns it all off
 
 **Touch.** On touch devices every control is at least 44px: use the `coarse:` variant (`@media (pointer: coarse)`, in `tailwind.config.js`) to raise a size, e.g. `h-9 coarse:h-11`, so the desktop stays dense. Row actions are always visible (never faded until hover), and hover styles apply only where the device can hover (`hoverOnlyWhenSupported`).
 
-**Focus.** One style everywhere: `focus-ring` (a crisp ring in the `focus` token, on keyboard focus only: indigo on light, a lighter indigo on dark so it stays above 3:1; press `/` on any list screen to jump to its search box). Never remove an outline without it.
+**Focus.** One style everywhere: `focus-ring` (a crisp ring in the `focus` token, on keyboard focus only: coral on light, a lighter coral on dark so it stays above 3:1; press `/` on any list screen to jump to its search box). Never remove an outline without it.
 
 ## Components
 
@@ -107,3 +107,11 @@ Rows open on click: a click anywhere on a row (not on its own buttons or links) 
 5. Create and edit in a `Drawer`; irreversible actions through `ConfirmDialog`.
 6. Check it at 390px, 820px and 1440px, in light and dark mode, and with the
    keyboard alone.
+
+## The landing page
+
+`/` shows a public landing page to anyone without a session (`src/pages/Landing/`); a signed-in user is sent to their portal as before, and sign-in stays at `/login`. It is a poster for the product, not a screen in it, so it is the one place the "no gradients, glows or blur" rule is relaxed: a coral field, pine-green night sections and warm paper, with its own fixed palette in `landing.css` that ignores the theme toggle.
+
+- **Every picture is a capture of the running app**, never drawn or generated. `node scripts/capture-landing-shots.mjs` signs in as each demo role over the seeded data and writes `public/landing/*.jpg` and `PROVENANCE.md`. Re-run it after a screen changes. A test fails if a picture the page names is missing.
+- **Every claim comes from this repository's docs** (roles and permissions from `docs/permissions.md`, rules from the README). Add a claim only with its source.
+- **Motion** (loader with a 000-100 counter, headline line reveal, rolling stat digits, pinned tab list, fanning rule cards, orbiting roles) is gated: a visitor with `prefers-reduced-motion` sees every section, still, at once, and the loader plays once per session (Escape or Skip ends it).

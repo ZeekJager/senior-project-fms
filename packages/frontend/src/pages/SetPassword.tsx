@@ -82,7 +82,7 @@ export function SetPasswordPage() {
       <main className="relative w-full max-w-md animate-scale-in rounded-sheet border border-line bg-surface p-6 shadow-elevated sm:p-8">
         <div className="mb-8 flex items-center gap-3">
           <BrandMark />
-          <span className="text-sm font-semibold tracking-tight text-ink">Fleet Management System</span>
+          <span className="text-sm font-semibold tracking-tight text-ink">FleetWay</span>
         </div>
 
         {done ? (

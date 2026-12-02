@@ -41,7 +41,7 @@ describe('driver app shell (FMS-34)', () => {
   it('the driver portal links the manifest; staff screens never do', async () => {
     const view = await openDriverPortal()
     expect(manifestLink()).toHaveAttribute('href', '/manifest.json')
-    expect(document.head.querySelector('meta[name="theme-color"]')).toHaveAttribute('content', '#4F46E5')
+    expect(document.head.querySelector('meta[name="theme-color"]')).toHaveAttribute('content', '#D03A1A')
     view.unmount()
     expect(manifestLink()).toBeNull()
 
@@ -67,7 +67,7 @@ describe('driver app shell (FMS-34)', () => {
     const user = userEvent.setup()
     await user.click(await screen.findByRole('button', { name: 'Install' }))
     expect(offer.prompt).toHaveBeenCalledOnce()
-    await waitFor(() => expect(screen.queryByText('Install FMS Driver')).not.toBeInTheDocument())
+    await waitFor(() => expect(screen.queryByText('Install FleetWay Driver')).not.toBeInTheDocument())
   })
 
   it('"Not now" hides the offer, and it stays hidden next time', async () => {
@@ -75,12 +75,12 @@ describe('driver app shell (FMS-34)', () => {
     act(() => void window.dispatchEvent(installOffer()))
     const user = userEvent.setup()
     await user.click(await screen.findByRole('button', { name: 'Not now' }))
-    expect(screen.queryByText('Install FMS Driver')).not.toBeInTheDocument()
+    expect(screen.queryByText('Install FleetWay Driver')).not.toBeInTheDocument()
     first.unmount()
 
     await openDriverPortal()
     act(() => void window.dispatchEvent(installOffer()))
-    expect(screen.queryByText('Install FMS Driver')).not.toBeInTheDocument()
+    expect(screen.queryByText('Install FleetWay Driver')).not.toBeInTheDocument()
   })
 })
 

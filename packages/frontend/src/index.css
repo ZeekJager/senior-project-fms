@@ -4,87 +4,89 @@
 
 /*
  * Design tokens (docs/design-system.md). Each colour is "R G B" so Tailwind
- * can add opacity (`bg-brand/10`). Neutrals lean slightly toward the indigo
- * accent so the whole UI reads as one family. Text/background pairs meet
- * WCAG AA. The theme is `data-theme` on <html>, set before first paint by
- * the script in index.html and changed by ThemeToggle; with no script the
- * system setting applies.
+ * can add opacity (`bg-brand/10`). Neutrals are warm off-whites in light and
+ * pine-black in dark; the one accent is coral, and the sidebar and dark
+ * sections are pine green. Text/background pairs meet WCAG AA. The theme is
+ * `data-theme` on <html>, set before first paint by the script in index.html
+ * and changed by ThemeToggle; with no script the system setting applies.
  */
 @layer base {
   :root {
     color-scheme: light;
-    --c-canvas: 246 247 251;
+    --c-canvas: 244 241 236;
     --c-surface: 255 255 255;
-    --c-surface-muted: 249 250 253;
-    --c-surface-sunken: 240 242 248;
-    --c-line: 225 229 240;
-    --c-line-strong: 201 207 224;
-    --c-ink: 19 23 41;
-    --c-ink-muted: 65 72 98;
-    --c-ink-subtle: 96 103 130;
-    --c-brand: 67 56 202;
-    --c-brand-strong: 55 48 163;
-    --c-brand-soft: 238 240 255;
-    --c-brand-ink: 67 56 202;
-    --c-focus: 67 56 202;
+    --c-surface-muted: 250 248 245;
+    --c-surface-sunken: 236 232 225;
+    --c-line: 228 223 214;
+    --c-line-strong: 205 198 186;
+    --c-ink: 20 32 29;
+    --c-ink-muted: 63 77 73;
+    --c-ink-subtle: 90 103 98;
+    --c-brand: 208 58 26;
+    --c-brand-strong: 174 45 17;
+    --c-brand-soft: 253 235 229;
+    --c-brand-ink: 190 50 22;
+    --c-focus: 208 58 26;
     --c-success: 6 118 71;
-    --c-success-soft: 236 253 243;
-    --c-warning: 181 71 8;
-    --c-warning-soft: 255 250 235;
-    --c-danger: 180 35 24;
-    --c-danger-soft: 254 243 242;
-    --c-danger-solid: 205 40 28;
+    --c-success-soft: 233 247 238;
+    --c-warning: 146 83 4;
+    --c-warning-soft: 255 248 230;
+    --c-danger: 179 22 45;
+    --c-danger-soft: 253 241 242;
+    --c-danger-solid: 190 24 48;
     --c-success-solid: 4 120 87;
     --c-info: 23 92 211;
-    /* Chart series (FMS-51): the reference palette's categorical slots 1 and 2, validated on this surface. */
+    /* Chart series (FMS-51): categorical slots 1 and 2, kept apart from the brand so a data colour never reads as chrome. */
     --c-series-1: 42 120 214;
     --c-series-2: 235 104 52;
     --c-info-soft: 239 248 255;
-    --c-neutral: 52 60 84;
-    --c-neutral-soft: 240 242 248;
-    --c-overlay: 19 23 41;
-    --c-side: 17 20 43;
-    --c-side-line: 38 42 78;
-    --c-side-ink: 196 201 228;
-    --c-side-active: 94 96 238;
-    --shadow: 19 23 41;
+    --c-neutral: 52 66 62;
+    --c-neutral-soft: 237 241 238;
+    --c-overlay: 15 42 37;
+    --c-side: 15 42 37;
+    --c-side-line: 32 66 59;
+    --c-side-ink: 181 203 196;
+    --c-side-active: 208 58 26;
+    --c-side-accent: 255 138 107;
+    --shadow: 15 42 37;
   }
 
   :root[data-theme='dark'] {
     color-scheme: dark;
-    --c-canvas: 11 13 20;
-    --c-surface: 18 21 31;
-    --c-surface-muted: 23 27 39;
-    --c-surface-sunken: 14 16 24;
-    --c-line: 37 42 59;
-    --c-line-strong: 54 60 82;
-    --c-ink: 238 240 248;
-    --c-ink-muted: 178 184 204;
-    --c-ink-subtle: 140 147 170;
-    --c-brand: 79 70 229;
-    --c-brand-strong: 99 102 241;
-    --c-brand-soft: 28 30 66;
-    --c-brand-ink: 165 180 252;
-    --c-focus: 129 140 248;
-    --c-success: 71 205 137;
+    --c-canvas: 11 20 18;
+    --c-surface: 18 32 29;
+    --c-surface-muted: 23 39 35;
+    --c-surface-sunken: 13 24 22;
+    --c-line: 35 56 51;
+    --c-line-strong: 52 78 71;
+    --c-ink: 238 243 240;
+    --c-ink-muted: 177 194 187;
+    --c-ink-subtle: 139 160 153;
+    --c-brand: 208 58 26;
+    --c-brand-strong: 232 84 50;
+    --c-brand-soft: 56 26 18;
+    --c-brand-ink: 255 125 96;
+    --c-focus: 255 125 96;
+    --c-success: 90 215 150;
     --c-success-soft: 10 41 28;
-    --c-warning: 253 176 34;
-    --c-warning-soft: 46 31 6;
-    --c-danger: 249 112 102;
-    --c-danger-soft: 52 17 15;
-    --c-danger-solid: 205 40 28;
+    --c-warning: 245 190 70;
+    --c-warning-soft: 46 33 6;
+    --c-danger: 255 120 130;
+    --c-danger-soft: 52 16 22;
+    --c-danger-solid: 190 24 48;
     --c-success-solid: 4 120 87;
     --c-info: 83 177 253;
     --c-series-1: 57 135 229;
     --c-series-2: 217 89 38;
     --c-info-soft: 11 36 64;
-    --c-neutral: 205 213 223;
-    --c-neutral-soft: 30 35 48;
+    --c-neutral: 205 218 212;
+    --c-neutral-soft: 28 44 40;
     --c-overlay: 0 0 0;
-    --c-side: 10 12 26;
-    --c-side-line: 30 34 62;
-    --c-side-ink: 178 184 212;
-    --c-side-active: 94 96 238;
+    --c-side: 8 22 19;
+    --c-side-line: 28 52 46;
+    --c-side-ink: 170 192 184;
+    --c-side-active: 208 58 26;
+    --c-side-accent: 255 138 107;
     --shadow: 0 0 0;
   }
 
@@ -92,39 +94,40 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
       color-scheme: dark;
-      --c-canvas: 11 13 20;
-      --c-surface: 18 21 31;
-      --c-surface-muted: 23 27 39;
-      --c-surface-sunken: 14 16 24;
-      --c-line: 37 42 59;
-      --c-line-strong: 54 60 82;
-      --c-ink: 238 240 248;
-      --c-ink-muted: 178 184 204;
-      --c-ink-subtle: 140 147 170;
-      --c-brand: 79 70 229;
-      --c-brand-strong: 99 102 241;
-      --c-brand-soft: 28 30 66;
-      --c-brand-ink: 165 180 252;
-      --c-focus: 129 140 248;
-      --c-success: 71 205 137;
+      --c-canvas: 11 20 18;
+      --c-surface: 18 32 29;
+      --c-surface-muted: 23 39 35;
+      --c-surface-sunken: 13 24 22;
+      --c-line: 35 56 51;
+      --c-line-strong: 52 78 71;
+      --c-ink: 238 243 240;
+      --c-ink-muted: 177 194 187;
+      --c-ink-subtle: 139 160 153;
+      --c-brand: 208 58 26;
+      --c-brand-strong: 232 84 50;
+      --c-brand-soft: 56 26 18;
+      --c-brand-ink: 255 125 96;
+      --c-focus: 255 125 96;
+      --c-success: 90 215 150;
       --c-success-soft: 10 41 28;
-      --c-warning: 253 176 34;
-      --c-warning-soft: 46 31 6;
-      --c-danger: 249 112 102;
-      --c-danger-soft: 52 17 15;
-      --c-danger-solid: 205 40 28;
+      --c-warning: 245 190 70;
+      --c-warning-soft: 46 33 6;
+      --c-danger: 255 120 130;
+      --c-danger-soft: 52 16 22;
+      --c-danger-solid: 190 24 48;
       --c-success-solid: 4 120 87;
       --c-info: 83 177 253;
       --c-series-1: 57 135 229;
       --c-series-2: 217 89 38;
       --c-info-soft: 11 36 64;
-      --c-neutral: 205 213 223;
-      --c-neutral-soft: 30 35 48;
+      --c-neutral: 205 218 212;
+      --c-neutral-soft: 28 44 40;
       --c-overlay: 0 0 0;
-      --c-side: 10 12 26;
-      --c-side-line: 30 34 62;
-      --c-side-ink: 178 184 212;
-    --c-side-active: 94 96 238;
+      --c-side: 8 22 19;
+      --c-side-line: 28 52 46;
+      --c-side-ink: 170 192 184;
+      --c-side-active: 208 58 26;
+    --c-side-accent: 255 138 107;
       --shadow: 0 0 0;
     }
   }
@@ -138,7 +141,6 @@
 
   body {
     @apply bg-canvas font-sans text-sm text-ink;
-    font-feature-settings: 'cv11', 'ss01';
   }
 
   :root[data-theme='dark'] body {

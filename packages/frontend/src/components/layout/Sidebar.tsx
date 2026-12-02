@@ -59,8 +59,8 @@ export function Brand({ compact, onDark, rail = false, collapsed = false }: { co
     <div className={cn('flex items-center gap-3', rail ? cn('md:justify-center', !collapsed && 'lg:justify-start') : 'px-2')}>
       <BrandMark size="sm" />
       <div className={cn('min-w-0 leading-tight', blockClass(rail, collapsed))}>
-        <p className={cn('text-sm font-semibold tracking-tight', onDark ? 'text-white' : 'text-ink')}>Fleet</p>
-        {!compact && <p className={cn('text-xs', onDark ? 'text-side-ink' : 'text-ink-subtle')}>Management System</p>}
+        <p className={cn('text-sm font-semibold tracking-tight', onDark ? 'text-white' : 'text-ink')}>FleetWay</p>
+        {!compact && <p className={cn('text-xs', onDark ? 'text-side-ink' : 'text-ink-subtle')}>Every trip, on the record.</p>}
       </div>
     </div>
   )

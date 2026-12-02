@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:00:00.000Z",
+  "title": "Design System: Fleet Management System",
+  "extensions": {
+    "colorMeta": {
+      "brand": { "role": "primary", "displayName": "Signal Coral", "canonical": "rgb(208 58 26)", "tonalRamp": ["#4a1408", "#78210e", "#a52c12", "#d03a1a", "#e4502f", "#f0805f", "#f8b8a2", "#fdebe5"] },
+      "side-pine": { "role": "secondary", "displayName": "Pine Night", "canonical": "rgb(15 42 37)", "tonalRamp": ["#081613", "#0f2a25", "#17382f", "#20423b", "#3a6358", "#6f9488", "#b5cbc4", "#e8f0ed"] },
+      "canvas": { "role": "neutral", "displayName": "Warm Paper", "canonical": "rgb(244 241 236)", "tonalRamp": ["#14201d", "#3f4d49", "#5a6762", "#8e9893", "#cdc6ba", "#e4dfd6", "#ece8e1", "#f4f1ec"] },
+      "danger": { "role": "status", "displayName": "Crimson", "canonical": "rgb(179 22 45)", "tonalRamp": ["#3d0a13", "#650f1f", "#8c1429", "#b3162d", "#cf3a50", "#e5707f", "#f3b0b9", "#fdf1f2"] },
+      "warning": { "role": "status", "displayName": "Amber", "canonical": "rgb(146 83 4)", "tonalRamp": ["#3a2002", "#5f3503", "#925304", "#b8710f", "#d99a2e", "#f5be46", "#fbdf9b", "#fff8e6"] },
+      "success": { "role": "status", "displayName": "Green", "canonical": "rgb(6 118 71)", "tonalRamp": ["#032f1c", "#044d2e", "#067647", "#169a63", "#3cba82", "#5ad796", "#a8ebc8", "#e9f7ee"] }
+    },
+    "typographyMeta": {
+      "title": { "displayName": "Title", "purpose": "One per screen." },
+      "plate": { "displayName": "Plate", "purpose": "Vehicle registration numbers; tabular, slashed zero." },
+      "body": { "displayName": "Body and data", "purpose": "Table cells and form values." },
+      "caption": { "displayName": "Caption", "purpose": "Secondary lines, table headers, badges." },
+      "label": { "displayName": "Group label", "purpose": "Uppercase group labels, 12px minimum." },
+      "counter": { "displayName": "Counter", "purpose": "Red Hat Mono, landing loader counter and measurements only." },
+      "landing-h1": { "displayName": "Landing H1", "purpose": "Public landing headline only." },
+      "landing-h2": { "displayName": "Landing H2", "purpose": "Public landing section headlines only." }
+    },
+    "shadows": [
+      { "name": "soft", "value": "0 1px 2px rgb(var(--shadow) / 0.06)", "purpose": "Controls." },
+      { "name": "card", "value": "0 1px 2px rgb(var(--shadow) / 0.04)", "purpose": "Cards." },
+      { "name": "elevated", "value": "0 16px 40px -12px rgb(var(--shadow) / 0.28), 0 4px 12px -4px rgb(var(--shadow) / 0.12)", "purpose": "Menus, drawers, dialogs, toasts." },
+      { "name": "focus", "value": "0 0 0 3px rgb(var(--c-brand) / 0.25)", "purpose": "Field focus halo." },
+      { "name": "landing-shot", "value": "0 50px 90px -30px rgb(60 20 10 / 0.5), 0 0 0 1px rgb(20 32 29 / 0.1)", "purpose": "Landing only: hero screenshot." }
+    ],
+    "motion": [
+      { "name": "ease-smooth", "value": "cubic-bezier(0.2, 0.8, 0.2, 1)", "purpose": "App state transitions, 150-320ms." },
+      { "name": "lp-ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Landing reveals, tabs, accordions, 0.5-1.8s; only when data-motion is on." },
+      { "name": "reduced-motion", "value": "durations 1ms under prefers-reduced-motion", "purpose": "App rule; the landing page skips its motion entirely." }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "768px", "purpose": "Sidebar rail appears." },
+      { "name": "lg", "value": "1024px", "purpose": "Full sidebar; landing pinned tab list and rule stack." },
+      { "name": "landing-nav", "value": "820px", "purpose": "Landing nav links show." },
+      { "name": "landing-orbit", "value": "640px", "purpose": "Orbit becomes a wrapped chip cluster below this." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one solid action on a screen.",
+      "html": "<button class=\"ds-btn-primary\">Save changes</button>",
+      "css": ".ds-btn-primary{height:40px;padding:0 16px;border:0;border-radius:8px;background:rgb(208 58 26);color:#fff;font:500 14px 'Hanken Grotesk Variable',system-ui,sans-serif;box-shadow:0 1px 2px rgb(15 42 37/.06);cursor:pointer;transition:background-color .15s cubic-bezier(.2,.8,.2,1)}.ds-btn-primary:hover{background:rgb(174 45 17)}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid rgb(208 58 26);outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet companion action.",
+      "html": "<button class=\"ds-btn-secondary\">Cancel</button>",
+      "css": ".ds-btn-secondary{height:40px;padding:0 16px;border:0;border-radius:8px;background:#fff;color:rgb(20 32 29);font:500 14px 'Hanken Grotesk Variable',system-ui,sans-serif;box-shadow:inset 0 0 0 1px rgb(205 198 186),0 1px 2px rgb(15 42 37/.06);cursor:pointer;transition:background-color .15s}.ds-btn-secondary:hover{background:rgb(250 248 245)}.ds-btn-secondary:focus-visible{outline:2px solid rgb(208 58 26);outline-offset:2px}"
+    },
+    {
+      "name": "Floating-label Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "56px field whose label rises on focus or value.",
+      "html": "<div class=\"ds-field\"><input id=\"ds-f\" placeholder=\" \" value=\"AA 3-20212\"><label for=\"ds-f\">Plate number</label></div>",
+      "css": ".ds-field{position:relative;width:260px}.ds-field input{width:100%;box-sizing:border-box;height:56px;padding:22px 16px 6px;border:1px solid rgb(205 198 186);border-radius:8px;background:#fff;color:rgb(20 32 29);font:400 14px 'Hanken Grotesk Variable',system-ui,sans-serif;box-shadow:0 1px 2px rgb(15 42 37/.06);transition:border-color .15s,box-shadow .15s}.ds-field input:focus{outline:0;border-color:rgb(208 58 26);box-shadow:0 0 0 4px rgb(208 58 26/.15)}.ds-field label{position:absolute;left:16px;top:15px;transform:translateY(-50%);font:500 12px 'Hanken Grotesk Variable',system-ui,sans-serif;color:rgb(90 103 98);pointer-events:none}.ds-field input:focus+label{color:rgb(190 50 22)}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat panel with a hairline border; never lifts.",
+      "html": "<div class=\"ds-card\"><span class=\"ds-plate\">AA 3-20212</span><p>On route, 14 km to depot</p></div>",
+      "css": ".ds-card{width:260px;padding:16px;border:1px solid rgb(228 223 214);border-radius:12px;background:#fff;box-shadow:0 1px 2px rgb(15 42 37/.04);font:400 13px 'Hanken Grotesk Variable',system-ui,sans-serif;color:rgb(63 77 73)}.ds-card p{margin:6px 0 0}.ds-plate{font:600 15px/20px 'Hanken Grotesk Variable',system-ui,sans-serif;letter-spacing:.01em;font-variant-numeric:tabular-nums slashed-zero;color:rgb(20 32 29)}"
+    },
+    {
+      "name": "Sidebar Item",
+      "kind": "nav",
+      "refersTo": "sidebar",
+      "description": "Pine sidebar rows; the active row is coral.",
+      "html": "<nav class=\"ds-side\"><a class=\"ds-side-item\" href=\"#\">Vehicles</a><a class=\"ds-side-item ds-active\" href=\"#\">Trips</a></nav>",
+      "css": ".ds-side{width:220px;padding:16px;border-radius:12px;background:rgb(15 42 37);display:grid;gap:4px}.ds-side-item{display:block;padding:8px 12px;border-radius:8px;color:rgb(181 203 196);font:500 14px 'Hanken Grotesk Variable',system-ui,sans-serif;text-decoration:none;transition:background-color .15s,color .15s}.ds-side-item:hover{background:rgb(255 255 255/.1);color:#fff}.ds-side-item.ds-active{background:rgb(208 58 26);color:#fff}.ds-side-item:focus-visible{outline:2px solid rgb(255 125 96);outline-offset:2px}"
+    },
+    {
+      "name": "Landing Coral Button",
+      "kind": "button",
+      "refersTo": "landing-button-coral",
+      "description": "Landing only: the pill sign-in action.",
+      "html": "<a class=\"ds-lp-btn\" href=\"#\">Sign in</a>",
+      "css": ".ds-lp-btn{display:inline-flex;align-items:center;height:52px;padding:0 26px;border-radius:999px;background:#d03a1a;color:#fff;font:500 16px 'Hanken Grotesk Variable',system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none;box-shadow:0 8px 20px -10px rgb(208 58 26/.7);transition:background-color .2s}.ds-lp-btn:hover{background:#b83016}.ds-lp-btn:focus-visible{outline:2px solid #d03a1a;outline-offset:3px}"
+    },
+    {
+      "name": "Landing Role Chip",
+      "kind": "chip",
+      "refersTo": "landing-button-coral",
+      "description": "Landing only: a role chip on the orbit ring.",
+      "html": "<span class=\"ds-chip\">Dispatcher</span>",
+      "css": ".ds-chip{display:inline-block;padding:10px 18px;border-radius:999px;background:#fff;color:#14201d;font:500 15px 'Hanken Grotesk Variable',system-ui,sans-serif;white-space:nowrap;box-shadow:0 10px 24px -14px rgb(20 32 29/.5),0 0 0 1px rgb(20 32 29/.12)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Dispatch Board",
+    "overview": "The app is a calm operations console for transport operators: flat warm-paper surfaces, hairline borders, one coral accent, and a pine-green sidebar that anchors the left edge. It is Operate mode. Scanability and consistency outrank expression. The public landing page at / is Persuade mode and the single sanctioned exception, with its own fixed palette; every picture on it is a real capture of the running app. This system replaced an indigo console set in Inter, then Geist.",
+    "keyCharacteristics": [
+      "Flat at rest: hairline borders, almost no shadow, elevation only on floating layers.",
+      "One accent (coral) on warm off-white neutrals; pine-black in dark mode.",
+      "One sans family (Hanken Grotesk) plus a mono used only for counters.",
+      "8 / 12 / 16 px corners, an 8px spacing grid, 44px touch targets on coarse pointers.",
+      "The app has no gradients, glows or blur; the landing page relaxes that rule and only the landing page."
+    ],
+    "rules": [
+      { "name": "The One Voice Rule", "body": "Coral is the only accent. Status and data colours are never coral and coral is never used to mean danger or warning.", "section": "colors" },
+      { "name": "The Contrast Floor Rule", "body": "Every text and background pair meets WCAG AA (4.5:1). Coral was darkened to rgb 208 58 26 for this reason; do not lighten it to look livelier.", "section": "colors" },
+      { "name": "The Token Rule", "body": "Use tokens, never raw hex or Tailwind greys, so light and dark both work. The landing page is the only place with literal hex.", "section": "colors" },
+      { "name": "The Twelve Floor Rule", "body": "Nothing in the app is set under 12px.", "section": "typography" },
+      { "name": "The Digits Rule", "body": "Numbers in tables and stats use tabular figures; the plate also uses a slashed zero so 0 and O never read alike.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Surfaces are flat at rest; cards do not lift on hover; only floating layers carry elevated.", "section": "elevation" },
+      { "name": "The Operate Exception Rule", "body": "The app has no gradients, glows or blur. The landing page relaxes this and that licence is not inherited by any app screen.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use tokens (bg-brand, text-ink-muted, border-line) in the app; coral fill always carries white text.",
+      "Do keep status colours separate from coral: danger is crimson, warning amber, success green.",
+      "Do use .plate for registration numbers and tabular for figures.",
+      "Do use one focus-ring for keyboard focus everywhere (coral in light, lighter coral in dark).",
+      "Do use real captures of the running app for any landing picture.",
+      "Do honour prefers-reduced-motion for every animation, on and off the landing page."
+    ],
+    "donts": [
+      "Don't use gradients, glows or blur on any app screen; only / may.",
+      "Don't lighten the coral fill below 4.5:1 with white text.",
+      "Don't use Red Hat Mono for general data or \"technical\" flavour; counters and measurements only.",
+      "Don't set anything under 12px in the app.",
+      "Don't lift cards on hover or use coloured side stripes.",
+      "Don't use stock people, invented logos or fake testimonials on the landing page."
+    ]
+  }
+}
