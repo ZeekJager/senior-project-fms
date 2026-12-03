@@ -34,7 +34,9 @@ RUN npm ci --workspace fms-backend --omit=dev --ignore-scripts && npm cache clea
 # 3. What runs.
 FROM ${NODE_IMAGE} AS runtime
 # pg_dump and pg_restore for database backups (FMS-144): the server's major version, 16.
-RUN apk add --no-cache postgresql16-client && apk upgrade --no-cache
+# npm, npx and corepack are only needed to build: nothing here runs them (the services and migrate start with node),
+# and the copy of npm the Node image bundles carries its own dependencies' vulnerabilities into the image scan.
+RUN apk add --no-cache postgresql16-client && apk upgrade --no-cache   && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack      /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 ENV NODE_ENV=production PORT=3000 STORAGE_LOCAL_DIR=/app/packages/backend/storage
 # 32 threads for DNS lookups and the like (docs/resilience.md#found-while-drilling): while Redis is down, its 4 clients'
 # reconnect lookups take about 4 s each and would fill Node's default 4, stalling every new database connection.
