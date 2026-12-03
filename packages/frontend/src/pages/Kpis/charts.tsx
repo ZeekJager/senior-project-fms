@@ -78,25 +78,27 @@ export function TrendChart({ trend }: { trend: KpiTrend }) {
       </ul>
       <div className="relative h-64">
         <Line data={data} options={options} role="img" aria-label={`${trend.label} by month, this period and a year before, line chart`} />
-        <table className="sr-only">
-          <caption>{trend.label} by month</caption>
-          <thead>
-            <tr>
-              <th scope="col">Month</th>
-              <th scope="col">Value</th>
-              <th scope="col">A year before</th>
-            </tr>
-          </thead>
-          <tbody>
-            {trend.series.map((s) => (
-              <tr key={s.month}>
-                <td>{monthLabel(s.month)}</td>
-                <td>{formatKpi(trend.unit, s.value)}</td>
-                <td>{formatKpi(trend.unit, s.last_year)}</td>
+        <div className="sr-only">
+          <table>
+            <caption>{trend.label} by month</caption>
+            <thead>
+              <tr>
+                <th scope="col">Month</th>
+                <th scope="col">Value</th>
+                <th scope="col">A year before</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {trend.series.map((s) => (
+                <tr key={s.month}>
+                  <td>{monthLabel(s.month)}</td>
+                  <td>{formatKpi(trend.unit, s.value)}</td>
+                  <td>{formatKpi(trend.unit, s.last_year)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   )
