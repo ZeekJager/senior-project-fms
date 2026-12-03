@@ -78,7 +78,7 @@ export function LoginPage() {
     <div className="flex min-h-screen">
       <aside className="relative hidden w-[46%] max-w-[640px] flex-col overflow-hidden bg-side p-12 text-white lg:flex">
         {/* A route drawn across the panel: stops joined by one line, the product in a picture. */}
-        <svg aria-hidden="true" viewBox="0 0 560 420" className="pointer-events-none absolute inset-x-0 top-24 w-full text-indigo-300" fill="none">
+        <svg aria-hidden="true" viewBox="0 0 560 420" className="pointer-events-none absolute inset-x-0 top-24 w-full text-side-accent" fill="none">
           <path d="M-10 330 C 90 330, 120 220, 220 220 S 360 120, 450 150 S 540 60, 580 40" stroke="currentColor" strokeOpacity="0.35" strokeWidth="2" strokeDasharray="2 8" strokeLinecap="round" />
           <g fill="rgb(var(--c-side))" stroke="currentColor" strokeWidth="2">
             <circle cx="90" cy="318" r="7" />
@@ -90,19 +90,19 @@ export function LoginPage() {
         </svg>
         <div className="relative flex items-center gap-3">
           <BrandMark />
-          <span className="text-sm font-semibold tracking-tight">Fleet Management System</span>
+          <span className="text-sm font-semibold tracking-tight">FleetWay</span>
         </div>
         <div className="relative mt-auto">
           <p className="max-w-md text-4xl font-semibold leading-[1.1] tracking-tight">Every vehicle, trip and litre of fuel, in one place.</p>
           <ul className="mt-10 space-y-4 text-sm text-side-ink">
             <li className="flex items-center gap-3">
-              <Clock3 className="h-4 w-4 text-indigo-300" aria-hidden="true" /> Live fleet status for dispatch decisions
+              <Clock3 className="h-4 w-4 text-side-accent" aria-hidden="true" /> Live fleet status for dispatch decisions
             </li>
             <li className="flex items-center gap-3">
-              <BarChart3 className="h-4 w-4 text-indigo-300" aria-hidden="true" /> Fuel reconciliation and maintenance insight
+              <BarChart3 className="h-4 w-4 text-side-accent" aria-hidden="true" /> Fuel reconciliation and maintenance insight
             </li>
             <li className="flex items-center gap-3">
-              <ShieldCheck className="h-4 w-4 text-indigo-300" aria-hidden="true" /> Every change recorded in the audit log
+              <ShieldCheck className="h-4 w-4 text-side-accent" aria-hidden="true" /> Every change recorded in the audit log
             </li>
           </ul>
         </div>
@@ -115,7 +115,7 @@ export function LoginPage() {
         <div className="w-full max-w-sm animate-scale-in">
           <div className="mb-8 flex items-center gap-3 lg:hidden">
             <BrandMark />
-            <span className="text-sm font-semibold tracking-tight text-ink">Fleet Management System</span>
+            <span className="text-sm font-semibold tracking-tight text-ink">FleetWay</span>
           </div>
           <h1 className="text-2xl font-semibold tracking-tight text-ink">Sign in</h1>
           <p className="mt-1.5 text-sm text-ink-muted">Use your work email and password.</p>

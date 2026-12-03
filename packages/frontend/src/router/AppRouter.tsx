@@ -3,7 +3,9 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from '@/components/layout/AppShell'
 import { ProtectedRoute } from '@/components/ProtectedRoute'
 import { RoleGate } from '@/components/RoleGate'
+import { Spinner } from '@/components/ui'
 import { useAuth } from '@/context/AuthContext'
+import { LandingPage } from '@/pages/Landing/LandingPage'
 import { LoginPage } from '@/pages/Login'
 import { NotFoundPage } from '@/pages/placeholders'
 import { SetPasswordPage } from '@/pages/SetPassword'
@@ -15,14 +17,27 @@ import { portals } from './routes'
 // and the page is not in the bundle.
 const UiExamples = import.meta.env.DEV ? lazy(() => import('@/pages/dev/UiExamples')) : null
 
+/** `/`: the public landing page for visitors; a signed-in user goes straight to their own portal. */
 function Home() {
-  const { session } = useAuth()
-  return <Navigate to={homePathFor(session ?? { roles: [], permissions: [] })} replace />
+  const { status, session } = useAuth()
+  if (status === 'loading') {
+    return (
+      <div className="flex min-h-screen items-center justify-center gap-3 text-ink-muted">
+        <Spinner className="h-5 w-5" />
+        <p role="status" className="text-sm">
+          Checking your session…
+        </p>
+      </div>
+    )
+  }
+  if (status === 'authenticated' && session) return <Navigate to={homePathFor(session)} replace />
+  return <LandingPage />
 }
 
 export function AppRouter() {
   return (
     <Routes>
+      <Route path="/" element={<Home />} />
       <Route path="/login" element={<LoginPage />} />
       {/* Public: the one-time link in the fragment is the credential (FMS-78). */}
       <Route path="/set-password" element={<SetPasswordPage />} />
@@ -38,7 +53,6 @@ export function AppRouter() {
       )}
       <Route element={<ProtectedRoute />}>
         <Route element={<AppShell />}>
-          <Route index element={<Home />} />
           {portals
             .flatMap((portal) => portal.routes)
             .map(({ path, element, permission }) => (

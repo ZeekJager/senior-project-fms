@@ -47,7 +47,7 @@ export function DriverAppBanners() {
           <div className="flex w-full items-center gap-3 rounded-card border border-line bg-surface p-3 shadow-card">
             <img src="/icons/icon-192.png" alt="" width={40} height={40} className="h-10 w-10 shrink-0 rounded-[10px]" />
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold text-ink">Install FMS Driver</p>
+              <p className="text-sm font-semibold text-ink">Install FleetWay Driver</p>
               <p className="text-xs text-ink-muted">Opens like an app and works where there is no signal.</p>
             </div>
             <Button size="sm" leadingIcon={<Download className="h-3.5 w-3.5" />} onClick={() => void install()}>
