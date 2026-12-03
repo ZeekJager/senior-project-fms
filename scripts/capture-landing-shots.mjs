@@ -2,7 +2,7 @@
 // screenshot of a real screen, signed in as the role that uses it, over the seeded demo data (docs/seed-data.md).
 //
 //   docker compose up -d && make migrate && FMS_SEED_PASSWORD=Demo-Pass-2026 make seed
-//   node scripts/capture-landing-shots.mjs [--base http://localhost:5173] [--browser msedge|chrome]
+//   FMS_SEED_PASSWORD=<the seed password> node scripts/capture-landing-shots.mjs [--base http://localhost:5173] [--browser msedge|chrome]
 //
 // Output: packages/frontend/public/landing/*.jpg and PROVENANCE.md (what was captured, when, as whom).
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -18,7 +18,11 @@ const arg = (name, fallback) => {
 }
 const base = arg('base', 'http://localhost:5173')
 const channel = arg('browser', 'msedge')
-const password = process.env.FMS_SEED_PASSWORD ?? 'Demo-Pass-2026'
+const password = process.env.FMS_SEED_PASSWORD
+if (!password) {
+  console.error('Set FMS_SEED_PASSWORD to the password of the seeded accounts first.')
+  process.exit(1)
+}
 
 const DESKTOP = { width: 1440, height: 900 }
 const PHONE = { width: 390, height: 844 }
