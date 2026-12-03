@@ -115,7 +115,7 @@ export function AttendancePage() {
             {future && <span className="ml-2 rounded-full bg-warning-soft px-2 py-0.5 text-xs font-medium text-warning">Upcoming: leave only</span>}
           </p>
         </div>
-        <nav aria-label="Day" className="flex items-center gap-2">
+        <nav aria-label="Day" className="flex flex-wrap items-center gap-2">
           <IconButton variant="secondary" label="Previous day" icon={<ChevronLeft />} onClick={() => update({ date: shiftDate(filters.date, -1) })} />
           {/* The browser's own date field shows its own locale (10/15/2026). We show the date the way the rest of the app does and lay the real input, invisible, over it. */}
           <label className="focus-within:ring-brand/20 relative flex h-10 items-center gap-2 rounded-control border border-line-strong bg-surface px-3 text-sm text-ink shadow-soft focus-within:ring-4 coarse:h-11">

@@ -192,7 +192,7 @@ export function TelematicsPage() {
             />
           </Card>
         ) : (
-          <ul aria-label="Telematics providers" className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <ul aria-label="Telematics providers" className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {providerList.map((p) => (
               <li key={p.id}>
                 <ProviderPanel provider={p} now={now} />

@@ -355,7 +355,9 @@ export function DataTable<T>({
           ? `Row ${active + 1} of ${rows.length}${rowLabel ? `: ${rowLabel(rows[active])}` : ""}. Press Enter to open.`
           : ""}
       </p>
-      <div className="overflow-x-auto">
+      {/* relative: the headers' screen-reader labels are absolutely positioned, and without a positioned ancestor here
+          they escape this scroller and widen the page on a phone. */}
+      <div className="relative overflow-x-auto">
         <table
           className="w-full table-fixed border-collapse text-left"
           aria-busy={isLoading || undefined}
