@@ -3,7 +3,6 @@
 .git
 .github
 .husky
-.claude
 **/node_modules
 **/dist
 **/coverage
@@ -12,7 +11,6 @@
 !**/.env.example
 packages/backend/storage
 packages/backend/test
-packages/frontend/.impeccable
 packages/ai-service/data
 packages/ai-service/models
 packages/ai-service/tests
